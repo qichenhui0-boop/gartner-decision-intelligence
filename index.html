@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gartner Round Table | 决策智能与数据代理 | 2026-04-23</title>
+<style>
+  :root {
+    --bg: #0a0e17;
+    --surface: #111827;
+    --surface-alt: #1a2332;
+    --border: #1e2d3d;
+    --border-light: #2a3a4e;
+    --text: #e2e8f0;
+    --text-muted: #8899aa;
+    --text-dim: #5a6a7a;
+    --accent: #60a5fa;
+    --accent-glow: rgba(96,165,250,.15);
+    --green: #34d399;
+    --amber: #fbbf24;
+    --rose: #f87171;
+    --purple: #a78bfa;
+    --teal: #2dd4bf;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans SC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 15px;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    padding: 80px 40px 60px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 30% 20%, rgba(96,165,250,.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 80%, rgba(167,139,250,.06) 0%, transparent 60%);
+  }
+  .hero-inner { position: relative; max-width: 1100px; margin: auto; }
+  .hero-tag {
+    display: inline-block;
+    padding: 4px 14px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(96,165,250,.3);
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #e2e8f0, #60a5fa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub { font-size: 17px; color: var(--text-muted); max-width: 700px; }
+  .hero-meta {
+    display: flex; gap: 28px; margin-top: 28px; flex-wrap: wrap;
+  }
+  .hero-meta-item {
+    font-size: 13px; color: var(--text-dim);
+  }
+  .hero-meta-item span { color: var(--text-muted); }
+
+  /* ── Nav ── */
+  .sticky-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,14,23,.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+  }
+  .nav-inner {
+    max-width: 1100px; margin: auto;
+    display: flex; gap: 0; overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-link {
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--text-dim);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+  }
+  .nav-link:hover, .nav-link.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ── Container ── */
+  .container { max-width: 1100px; margin: auto; padding: 0 40px; }
+
+  /* ── Section ── */
+  section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+  section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 700;
+    margin-bottom: 32px;
+    color: #fff;
+  }
+
+  /* ── Guests Table ── */
+  .guests-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 12px;
+  }
+  .guest-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex; align-items: flex-start; gap: 14px;
+    transition: border-color .2s;
+  }
+  .guest-card:hover { border-color: var(--border-light); }
+  .guest-avatar {
+    width: 40px; height: 40px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent-glow), rgba(167,139,250,.15));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: var(--accent);
+    flex-shrink: 0;
+  }
+  .guest-info h4 { font-size: 14px; font-weight: 600; color: #fff; }
+  .guest-info p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .guest-tag {
+    display: inline-block; font-size: 10px; padding: 2px 8px;
+    border-radius: 4px; margin-top: 4px;
+    background: rgba(96,165,250,.1); color: var(--accent);
+  }
+  .guest-tag.vendor { background: rgba(167,139,250,.1); color: var(--purple); }
+  .guest-tag.client { background: rgba(52,211,153,.1); color: var(--green); }
+
+  /* ── Content Blocks ── */
+  .content-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 24px;
+  }
+  .content-block h3 {
+    font-size: 18px; font-weight: 700; color: #fff;
+    margin-bottom: 16px; padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .content-block h3 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 7px;
+    background: var(--accent-glow); color: var(--accent);
+    font-size: 13px; margin-right: 10px;
+  }
+  .content-block p { margin-bottom: 12px; color: var(--text); }
+  .content-block ul { padding-left: 20px; margin-bottom: 12px; }
+  .content-block li { margin-bottom: 6px; color: var(--text); }
+  .content-block strong { color: #fff; }
+
+  /* ── Highlight Box ── */
+  .highlight {
+    background: var(--accent-glow);
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .highlight.amber {
+    background: rgba(251,191,36,.08);
+    border-left-color: var(--amber);
+  }
+  .highlight.rose {
+    background: rgba(248,113,113,.08);
+    border-left-color: var(--rose);
+  }
+  .highlight.green {
+    background: rgba(52,211,153,.08);
+    border-left-color: var(--green);
+  }
+  .highlight.purple {
+    background: rgba(167,139,250,.08);
+    border-left-color: var(--purple);
+  }
+
+  /* ── Tables ── */
+  .data-table {
+    width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px;
+  }
+  .data-table th {
+    text-align: left; padding: 10px 14px;
+    background: var(--surface-alt);
+    color: var(--text-muted); font-weight: 600; font-size: 12px;
+    letter-spacing: .5px; text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+  .data-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: rgba(96,165,250,.03); }
+
+  /* ── Level badge ── */
+  .level-badge {
+    display: inline-block; padding: 2px 10px; border-radius: 4px;
+    font-size: 12px; font-weight: 600;
+  }
+  .level-badge.l1 { background: rgba(96,165,250,.12); color: var(--accent); }
+  .level-badge.l2 { background: rgba(45,212,191,.12); color: var(--teal); }
+  .level-badge.l3 { background: rgba(251,191,36,.12); color: var(--amber); }
+  .level-badge.l4 { background: rgba(248,113,113,.12); color: var(--rose); }
+  .level-badge.l5 { background: rgba(167,139,250,.12); color: var(--purple); }
+
+  /* ── Discussion Section ── */
+  .discussion-topic {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .discussion-header {
+    padding: 20px 28px;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 16px;
+    transition: background .2s;
+  }
+  .discussion-header:hover { background: var(--surface-alt); }
+  .topic-num {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--accent-glow);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: var(--accent);
+    flex-shrink: 0;
+  }
+  .topic-title { font-size: 16px; font-weight: 600; color: #fff; flex: 1; }
+  .topic-participants {
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .participant-tag {
+    font-size: 11px; padding: 2px 8px; border-radius: 4px;
+    background: rgba(96,165,250,.08); color: var(--text-muted);
+  }
+  .discussion-body {
+    padding: 0 28px 24px;
+    border-top: 1px solid var(--border);
+  }
+  .speaker-block { margin-top: 20px; }
+  .speaker-name {
+    font-size: 13px; font-weight: 700; color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .speaker-name.client-s { color: var(--green); }
+  .speaker-name.gartner-s { color: var(--amber); }
+  .speaker-block p { font-size: 14px; margin-bottom: 8px; }
+  .speaker-block ul { padding-left: 18px; font-size: 14px; }
+  .speaker-block li { margin-bottom: 4px; }
+  .speaker-block blockquote {
+    margin: 8px 0; padding: 10px 16px;
+    background: rgba(255,255,255,.02);
+    border-left: 2px solid var(--border-light);
+    border-radius: 0 6px 6px 0;
+    font-size: 14px; color: var(--text-muted);
+    font-style: italic;
+  }
+
+  /* ── Takeaway Cards ── */
+  .takeaway-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+  }
+  .takeaway-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .takeaway-card h4 {
+    font-size: 15px; font-weight: 700; color: #fff;
+    margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+  }
+  .takeaway-card h4 .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .takeaway-card ul { padding-left: 16px; }
+  .takeaway-card li { font-size: 13px; margin-bottom: 6px; color: var(--text-muted); }
+  .takeaway-card li strong { color: var(--text); }
+
+  /* ── Vendor Table ── */
+  .vendor-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .vendor-table th {
+    text-align: left; padding: 8px 12px;
+    background: var(--surface-alt); color: var(--text-muted);
+    font-weight: 600; font-size: 11px; text-transform: uppercase;
+    letter-spacing: .5px;
+    border-bottom: 1px solid var(--border);
+  }
+  .vendor-table td {
+    padding: 8px 12px; border-bottom: 1px solid var(--border);
+  }
+  .vendor-table tr:last-child td { border-bottom: none; }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .hero { padding: 48px 20px 40px; }
+    .container { padding: 0 20px; }
+    .sticky-nav { padding: 0 16px; }
+    .content-block { padding: 20px; }
+    .guests-grid { grid-template-columns: 1fr; }
+    .takeaway-grid { grid-template-columns: 1fr; }
+    .discussion-header { padding: 14px 16px; }
+    .discussion-body { padding: 0 16px 18px; }
+    .hero-meta { gap: 16px; }
+  }
+
+  /* ── vs table ── */
+  .vs-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  .vs-table th { text-align: left; padding: 10px 14px; background: var(--surface-alt); color: var(--text-muted); font-weight: 600; font-size: 12px; border-bottom: 1px solid var(--border); }
+  .vs-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  .vs-table tr:last-child td { border-bottom: none; }
+  .vs-table .old { color: var(--rose); }
+  .vs-table .new { color: var(--green); }
+
+  /* ── Three column route ── */
+  .route-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px; margin: 20px 0;
+  }
+  .route-card {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .route-card h5 {
+    font-size: 14px; font-weight: 700; color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .route-card p { font-size: 13px; color: var(--text-muted); }
+
+  /* flow */
+  .flow-steps {
+    display: flex; gap: 0; margin: 20px 0; overflow-x: auto;
+  }
+  .flow-step {
+    flex: 1; min-width: 140px;
+    background: var(--surface-alt);
+    padding: 16px;
+    border: 1px solid var(--border);
+    position: relative;
+    text-align: center;
+  }
+  .flow-step:first-child { border-radius: 10px 0 0 10px; }
+  .flow-step:last-child { border-radius: 0 10px 10px 0; }
+  .flow-step .step-name {
+    font-size: 13px; font-weight: 700; color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .flow-step .step-desc { font-size: 11px; color: var(--text-muted); }
+  .flow-step::after {
+    content: '\2192'; position: absolute; right: -10px; top: 50%;
+    transform: translateY(-50%); color: var(--text-dim); font-size: 16px; z-index: 1;
+  }
+  .flow-step:last-child::after { display: none; }
+
+  .arch-layers { margin: 20px 0; }
+  .arch-layer {
+    padding: 16px 20px;
+    border-left: 3px solid var(--accent);
+    margin-bottom: 2px;
+    background: var(--surface-alt);
+  }
+  .arch-layer:first-child { border-radius: 8px 8px 0 0; }
+  .arch-layer:last-child { border-radius: 0 0 8px 8px; }
+  .arch-layer.layer-2 { border-left-color: var(--purple); }
+  .arch-layer.layer-3 { border-left-color: var(--green); }
+  .arch-layer h5 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .arch-layer p { font-size: 13px; color: var(--text-muted); }
+
+  .footer {
+    padding: 32px 40px;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════ HERO ═══════ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Gartner Round Table</div>
+    <h1>决策智能与数据代理</h1>
+    <p class="hero-sub">AI 正在"吃掉"软件，数据驱动已不够，价值必须升维到决策驱动。科技厂商 + 甲方高管 Round Table 深度碰撞纪要。</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">日期 <span>2026-04-23</span></div>
+      <div class="hero-meta-item">主讲 <span>Sai (Gartner Analyst, BI 10+ yr)</span></div>
+      <div class="hero-meta-item">形式 <span>厂商 + 甲方高管 Round Table</span></div>
+      <div class="hero-meta-item">议题 <span>13 个 &middot; 40+ 独立观点</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ NAV ═══════ -->
+<div class="sticky-nav">
+  <div class="nav-inner">
+    <a href="#guests" class="nav-link">与会嘉宾</a>
+    <a href="#keynote" class="nav-link">主讲内容</a>
+    <a href="#agent" class="nav-link">Data Agent</a>
+    <a href="#architecture" class="nav-link">落地架构</a>
+    <a href="#discussion" class="nav-link">讨论碰撞</a>
+    <a href="#takeaway" class="nav-link">核心提炼</a>
+    <a href="#vendors" class="nav-link">厂商图谱</a>
+  </div>
+</div>
+
+<!-- ═══════ GUESTS ═══════ -->
+<section id="guests">
+<div class="container">
+  <div class="section-label">Attendees</div>
+  <div class="section-title">与会嘉宾</div>
+  <div class="guests-grid">
+    <div class="guest-card">
+      <div class="guest-avatar">Ad</div>
+      <div class="guest-info">
+        <h4>Adidas</h4>
+        <p>大中华区数据负责人</p>
+        <span class="guest-tag client">甲方</span>
+      </div>
+    </div>
+    <div class="guest-card">
+      <div class="guest-avatar">康</div>
+      <div class="guest-info">
+        <h4>康师傅 &middot; OC</h4>
+        <p>数据团队，原 CIO 团队</p>
+        <span class="guest-tag client">甲方</span>
+      </div>
+    </div>
+    <div class="guest-card">
+      <div class="guest-avatar">帆</div>
+      <div class="guest-info">
+        <h4>帆软 &middot; 张驰 / 金华</h4>
+        <p>产品团队 &amp; 战略与产研负责人</p>
+        <span class="guest-tag vendor">厂商</span>
+      </div>
+    </div>
+    <div class="guest-card">
+      <div class="guest-avatar">广</div>
+      <div class="guest-info">
+        <h4>广汽 &middot; 佩雷</h4>
+        <p>大数据 / BI / AI / CIM 负责人</p>
+        <span class="guest-tag client">甲方</span>
+      </div>
+    </div>
+    <div class="guest-card">
+      <div class="guest-avatar" style="color:var(--purple)">阿</div>
+      <div class="guest-info">
+        <h4>阿里云(瓴羊) &middot; 张春雷</h4>
+        <p>QuickBI 负责人</p>
+        <span class="guest-tag vendor">厂商</span>
+      </div>
+    </div>
+    <div class="guest-card">
+      <div class="guest-avatar">鸿</div>
+      <div class="guest-info">
+        <h4>鸿翼软件 &middot; 杨倩 / 彭亚娟</h4>
+        <p>副总裁 &amp; 企管中心</p>
+        <span class="guest-tag vendor">厂商</span>
+      </div>
+    </div>
+    <div class="guest-card">
+      <div class="guest-avatar">小</div>
+      <div class="guest-info">
+        <h4>小度科技 &middot; 黄乐 Oliver</h4>
+        <p>AI Infra / 智能搜索 + AI 设计</p>
+        <span class="guest-tag vendor">厂商</span>
+      </div>
+    </div>
+    <div class="guest-card">
+      <div class="guest-avatar">弘</div>
+      <div class="guest-info">
+        <h4>弘玑 &middot; 蔡总</h4>
+        <p>RPA 转型智能体，产品"龙虾"</p>
+        <span class="guest-tag vendor">厂商</span>
+      </div>
+    </div>
+    <div class="guest-card">
+      <div class="guest-avatar">观</div>
+      <div class="guest-info">
+        <h4>观远数据 &middot; 创始人</h4>
+        <p>最早提出 AI+BI / Agile Analytics to Action</p>
+        <span class="guest-tag vendor">厂商</span>
+      </div>
+    </div>
+    <div class="guest-card">
+      <div class="guest-avatar">OB</div>
+      <div class="guest-info">
+        <h4>OceanBase &middot; 韩总</h4>
+        <p>数据架构师，HTAP 与数据平台</p>
+        <span class="guest-tag vendor">厂商</span>
+      </div>
+    </div>
+    <div class="guest-card">
+      <div class="guest-avatar" style="color:var(--teal)">蚂</div>
+      <div class="guest-info">
+        <h4>蚂蚁数科 &middot; 葛总</h4>
+        <p>数据分析平台、BI、数据智能体</p>
+        <span class="guest-tag vendor">厂商</span>
+      </div>
+    </div>
+    <div class="guest-card">
+      <div class="guest-avatar">建</div>
+      <div class="guest-info">
+        <h4>建信金科 &middot; 刘永坤</h4>
+        <p>标准制定与推广，面向五大行</p>
+        <span class="guest-tag vendor">厂商</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════ KEYNOTE ═══════ -->
+<section id="keynote">
+<div class="container">
+  <div class="section-label">Keynote by Sai</div>
+  <div class="section-title">主讲内容</div>
+
+  <!-- 1 -->
+  <div class="content-block">
+    <h3><span class="num">1</span>软件行业的集体焦虑：AI 正在"吃掉"软件</h3>
+    <p>近几个月与众多企业 CDO、数据工程师、软件创始人交流，普遍存在一种焦虑：</p>
+    <ul>
+      <li><strong>一面</strong>：朋友圈、知乎被刷屏，大模型参数翻倍、多模态突破不断，AI 智商一天比一天高</li>
+      <li><strong>另一面</strong>：日常工作仍然是业务大屏，加了 AI 接口并未带来客单价提升或运营效率倍增</li>
+    </ul>
+    <div class="highlight rose">
+      <strong>资本市场明确反馈</strong>：过去半年美股科技大盘平稳，但 SaaS 板块暴跌 30-40%。X 平台 "Software was eaten by AI" 一帖浏览量过亿。资金没有离开科技圈（仍在 Apple、NVIDIA），但开始大规模逃离传统软件板块。
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="content-block">
+    <h3><span class="num">2</span>软件护城河被削弱的根因</h3>
+    <p>过去 15 年软件行业护城河深：代码量大、架构复杂、用户数据沉淀、流程绑定、UI 习惯固化、迁移成本极高。今天受到挑战：</p>
+    <ul>
+      <li>AI 容易复制功能、快速生成代码、构建工具</li>
+      <li>"工具式交付"越来越危险</li>
+    </ul>
+    <div class="highlight amber">
+      <strong>结论</strong>：单做"数据驱动"已经不够。企业痛点已从 <em>"数据找不到、分散、看不清"</em> 转变为 <em>"数据能看清，但<strong>之后做什么、怎么决策、怎么执行</strong>才是最大空间"</em>。
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="content-block">
+    <h3><span class="num">3</span>价值升维：从数据驱动到决策驱动</h3>
+    <p>服务商需要将交付物从"工具"升级为"结果（决策/执行）"。调研发现企业实际的"用数姿势"并不健康：</p>
+    <ul>
+      <li>为证明某决策的合理性而<strong>精选数据点</strong></li>
+      <li>寻找符合<strong>利益相关者倾向</strong>的洞察</li>
+      <li>数据模糊时<strong>遵从直觉</strong></li>
+      <li>多源数据冲突时按部门口径取舍</li>
+    </ul>
+    <div class="highlight">只提供数据 &ne; 解决问题。</div>
+  </div>
+
+  <!-- 4 -->
+  <div class="content-block">
+    <h3><span class="num">4</span>数据分析能力的演化层级</h3>
+    <table class="data-table">
+      <thead><tr><th>层级</th><th>类型</th><th>典型能力</th></tr></thead>
+      <tbody>
+        <tr><td><span class="level-badge l1">Descriptive</span></td><td>描述性分析</td><td>报表、Dashboard</td></tr>
+        <tr><td><span class="level-badge l2">Diagnostic</span></td><td>诊断性分析</td><td>机器学习解释、根因挖掘</td></tr>
+        <tr><td><span class="level-badge l3">Predictive</span></td><td>预测性分析</td><td>时序预测</td></tr>
+        <tr><td><span class="level-badge l4">Prescriptive</span></td><td>指示性分析</td><td>串联决策与行动，规则、优化、求解器</td></tr>
+      </tbody>
+    </table>
+    <p>Prescriptive 层在大模型出现前就已落地（导航实时路径推荐、电商千人千面推荐、预测性维护、APS 高级排产、航空动态定价等）。大模型的价值在于把这些"点"<strong>规模化、串起来</strong>。</p>
+  </div>
+
+  <!-- 5 -->
+  <div class="content-block">
+    <h3><span class="num">5</span>决策智能（Decision Intelligence）的诞生</h3>
+    <p>两条独立演化的能力线在"决策"这个点上汇聚：</p>
+    <ul>
+      <li><strong>Analytics modeling</strong>：分析能力一路演化到指示性</li>
+      <li><strong>Process modeling</strong>：业务流程对自动化、智能化的诉求</li>
+    </ul>
+    <p>过去这两条线互不交集（BI 团队认为数据最重要，BPM/ERP 团队认为流程最重要），如今在"智能决策"上交汇。</p>
+  </div>
+
+  <!-- 6 -->
+  <div class="content-block">
+    <h3><span class="num">6</span>决策智能的三个核心特征</h3>
+    <div class="route-grid">
+      <div class="route-card">
+        <h5>Undeterministic &mdash; 接受非确定性</h5>
+        <p>与传统 if/else 软件根本不同。真实世界复杂、动态、多变。借助 AI 在信息不完整、有冲突时做推导、权衡与路径成功率计算。更类人，承认不确定性。</p>
+      </div>
+      <div class="route-card">
+        <h5>Sustainable &mdash; 可持续</h5>
+        <p>解决"经验依赖于个人"的问题（人离职 &rarr; 经验流失）；解决"孤立决策"问题（部门各自为政 &rarr; 决策冲突）。</p>
+      </div>
+      <div class="route-card">
+        <h5>Operational &mdash; 可执行</h5>
+        <p>决策最终要转化为行动。根据风险等级设置自治程度：低风险(日常补货)全自动，高风险(千万级调价)人类全程监督。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="content-block">
+    <h3><span class="num">7</span>决策智能的五步流程</h3>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="step-name">Capture</div>
+        <div class="step-desc">采集文本、图片等数据</div>
+      </div>
+      <div class="flow-step">
+        <div class="step-name">Interpret</div>
+        <div class="step-desc">可视化、报表、分类解读</div>
+      </div>
+      <div class="flow-step">
+        <div class="step-name" style="color:var(--amber)">Decision Modeling</div>
+        <div class="step-desc">核心：识别方案、建模因果、模拟方向</div>
+      </div>
+      <div class="flow-step">
+        <div class="step-name">Resolve</div>
+        <div class="step-desc">结合上下文输出确定决策</div>
+      </div>
+      <div class="flow-step">
+        <div class="step-name">Act</div>
+        <div class="step-desc">触发动作（电话/消息/PO入ERP）</div>
+      </div>
+    </div>
+    <div class="highlight green">
+      <strong>示例 &mdash; 电商退货处理</strong>：客户扫码上传产品图 &rarr; 多模态分析判断退货合理性 &rarr; 决策建模考虑客户价值与流失概率 &rarr; 结合上下文：超14天但产品确有问题仍可退 &rarr; 接入业务系统执行退货
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="content-block">
+    <h3><span class="num">8</span>决策智能的自治层级</h3>
+    <table class="data-table">
+      <thead><tr><th>层级</th><th>描述</th></tr></thead>
+      <tbody>
+        <tr><td><span class="level-badge l1">Decision Support</span></td><td>提供分析结果，人工决策</td></tr>
+        <tr><td><span class="level-badge l2">Decision Augmentation</span></td><td>给出建议甚至代执行，但需人确认</td></tr>
+        <tr><td><span class="level-badge l3">Decision Automation</span></td><td>系统自动决策、自动执行，无人干预</td></tr>
+        <tr><td><span class="level-badge l4">Autonomous</span></td><td>自我演化、自动优化（如电商推荐模型）</td></tr>
+      </tbody>
+    </table>
+    <p>企业级实践目前多停留在 Support 与 Automation 之间，需根据风险接受度设计。</p>
+  </div>
+
+  <!-- 9 -->
+  <div class="content-block">
+    <h3><span class="num">9</span>中国企业为什么开始需要决策智能</h3>
+    <table class="vs-table">
+      <thead><tr><th>阶段</th><th>特征</th></tr></thead>
+      <tbody>
+        <tr><td class="old">Stage 1 &mdash; 改革开放后</td><td>区域龙头时代，简单产品形态、关系销售，低垂果实易摘</td></tr>
+        <tr><td class="new">Stage 2 &mdash; 互联网时代起</td><td>物流与供应链能力增强，消费者需求精细化、企业出海复杂化</td></tr>
+      </tbody>
+    </table>
+    <p>需求侧 + 运营侧复杂度同时上升 &rarr; 单靠创始人"拍脑袋"不够 &rarr; 需要决策智能支撑细颗粒度决策。</p>
+    <div class="highlight purple">Gartner 2024 年首次出版《决策智能 Innovation Insight》，2026 年初发布全球决策智能平台魔力象限。</div>
+  </div>
+
+  <!-- 10 -->
+  <div class="content-block">
+    <h3><span class="num">10</span>决策智能平台的四类使用场景</h3>
+    <table class="data-table">
+      <thead><tr><th>场景</th><th>典型能力</th><th>面向</th></tr></thead>
+      <tbody>
+        <tr><td>决策分析 Decision Analytics</td><td>拖拉拽编排决策模型</td><td>少代码分析师</td></tr>
+        <tr><td>决策工程 Decision Engineering</td><td>数据接入、清洗、组件编排</td><td>工程师</td></tr>
+        <tr><td>决策科学 Decision Science</td><td>机器学习、规则、求解器、优化</td><td>FICO / SAS / IBM</td></tr>
+        <tr><td style="color:var(--amber)">决策治理 Decision Governance</td><td>企业内决策一致性</td><td>全组织</td></tr>
+      </tbody>
+    </table>
+    <div class="highlight amber">
+      <strong>调研发现</strong>：企业购买决策智能平台的首要诉求<strong>不是</strong>提升决策准确率/效率（仅40%选），而是<strong>提升决策一致性</strong>（治理）。"公说公有理婆说婆有理"才是企业最头疼的。
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ═══════ DATA AGENT ═══════ -->
+<section id="agent">
+<div class="container">
+  <div class="section-label">Data Agent</div>
+  <div class="section-title">AI Agent 与 Data Agent</div>
+
+  <div class="content-block">
+    <h3><span class="num">11</span>AI Agent 的严格定义</h3>
+    <p>"Agentic AI"（代理式 AI）&ne; 智能体。凡是用了大模型就叫"AI Agent"是 <strong>Agent Washing</strong>。</p>
+    <p><strong>真正 Agent 的两个判定标准：</strong></p>
+    <ul>
+      <li><strong>决策来源于自主判断</strong>（不仅是 workflow 内的固定规则），具备自主编排与调配能力</li>
+      <li><strong>不一定需要 UI</strong>（典型如 Salesforce "Hadoop 360"，抛弃自有 UI，开放底层 CRM 能力供 Claude Code、Cursor 等 Agent 调用）</li>
+    </ul>
+  </div>
+
+  <div class="content-block">
+    <h3><span class="num">12</span>Data Agent 的发展阶段 L1&ndash;L5</h3>
+    <table class="data-table">
+      <thead><tr><th>等级</th><th>描述</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr><td><span class="level-badge l1">L1</span></td><td>生成建议，给出 SQL 等，人来决策与执行</td><td>Assistant 阶段</td></tr>
+        <tr><td><span class="level-badge l2">L2</span></td><td>在既定 pipeline 内大模型驱动沟通、串起执行</td><td>&mdash;</td></tr>
+        <tr><td><span class="level-badge l3">L3</span></td><td><strong>根据目标自主规划、自主编排、自主执行</strong>（无需详尽指令）</td><td>当前主流</td></tr>
+        <tr><td><span class="level-badge l4">L4</span></td><td>完全自主，可学习与反馈优化</td><td>&mdash;</td></tr>
+        <tr><td><span class="level-badge l5">L5</span></td><td>能创新，发现新的分析范式</td><td>&mdash;</td></tr>
+      </tbody>
+    </table>
+    <p>目前主要落在 L3，集中在 <strong>Analysis</strong> 任务；Data Management/Preparation 类对安全与准确性要求更高，更难自治。</p>
+  </div>
+
+  <div class="content-block">
+    <h3><span class="num">13</span>国内 vs 国外 Data Agent 现状</h3>
+    <table class="vs-table">
+      <thead><tr><th></th><th>国内</th><th>国外</th></tr></thead>
+      <tbody>
+        <tr><td><strong>聚焦层</strong></td><td>几乎全部聚焦 Analytics 层</td><td>Analytics + 参数调优、查询优化、存储优化、管道修复</td></tr>
+        <tr><td><strong>例外</strong></td><td>工商银行自研 Data Agent 做存储分层与优化</td><td>Microsoft Fabric、Databricks、Snowflake、Cube、dbt、GoodData</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="content-block">
+    <h3><span class="num">14</span>JPMorgan 的 Data Agent 架构（参考案例）</h3>
+    <ul>
+      <li>顶层 <strong>Supervisor Agent</strong> 接收问题</li>
+      <li>路由到不同子 Agent：结构化数据 &rarr; Snowflake；非结构化文档 &rarr; Evernote；算法调用 &rarr; Skill Agent</li>
+      <li>测试多模型后，<strong>在 Qwen（千问）开源模型上做微调，效果最好且省成本</strong></li>
+      <li>2024 年 7-8 月已上线</li>
+    </ul>
+    <div class="highlight green">对中国模型厂商利好：JPMorgan 实测 Qwen 微调效果最佳。</div>
+  </div>
+
+  <div class="content-block">
+    <h3><span class="num">15</span>蚂蚁数科补充：PB 级数据的工程实现</h3>
+    <ul>
+      <li>数据处理不依赖单一引擎：大数据量走数据库引擎查询，建模/降维走 Python</li>
+      <li>引入<strong>业务本体层</strong>（与清华合作，形式化推导 + 图论），约束大模型自由发挥</li>
+      <li>已在零售餐饮场景落地"AI 数字店长"，自动巡店、补货分析</li>
+    </ul>
+  </div>
+
+  <div class="content-block">
+    <h3><span class="num">18</span>Skill 的两类：Functional 与 Domain</h3>
+    <table class="data-table">
+      <thead><tr><th>类型</th><th>内容</th><th>厂商</th></tr></thead>
+      <tbody>
+        <tr><td>Functional Skill</td><td>执行查询、生成报表、转 PPT 等功能性技能</td><td>Snowflake、Databricks、dbt、Dify</td></tr>
+        <tr><td>Domain Skill</td><td>销售分析、客户流失分析等业务链路</td><td>由客户自编</td></tr>
+      </tbody>
+    </table>
+    <p>国内外厂商预制 Skill 大多是 Functional 类。</p>
+  </div>
+
+  <div class="content-block">
+    <h3><span class="num">19</span>AI 是否会颠覆 BI？</h3>
+    <div style="display:flex;gap:16px;margin:16px 0;flex-wrap:wrap;">
+      <div style="flex:1;min-width:200px;background:var(--surface-alt);padding:20px;border-radius:10px;text-align:center;">
+        <div style="font-size:36px;font-weight:800;color:var(--green);">73%</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">认为 AI <strong>不会</strong>杀死 BI</div>
+      </div>
+      <div style="flex:1;min-width:200px;background:var(--surface-alt);padding:20px;border-radius:10px;text-align:center;">
+        <div style="font-size:36px;font-weight:800;color:var(--amber);">35%</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">认为 LLM 会替代报表</div>
+      </div>
+      <div style="flex:1;min-width:200px;background:var(--surface-alt);padding:20px;border-radius:10px;text-align:center;">
+        <div style="font-size:36px;font-weight:800;color:var(--rose);">16%</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">认为报表会持续主导</div>
+      </div>
+    </div>
+    <p>BI 不会消失，但 BI 必须找到新的价值出路 &mdash; 不能再以报表展现价值。OpenAI 仍在招 BI Engineer，Claude 推出 Excel 集成，大模型厂商与 BI 寻找结合点而非纯替代。</p>
+  </div>
+
+</div>
+</section>
+
+<!-- ═══════ ARCHITECTURE ═══════ -->
+<section id="architecture">
+<div class="container">
+  <div class="section-label">Implementation</div>
+  <div class="section-title">企业落地架构</div>
+
+  <div class="content-block">
+    <h3>企业部署建议：三层架构</h3>
+    <div class="arch-layers">
+      <div class="arch-layer">
+        <h5>Layer 1 &mdash; Semantic Foundation（语义基础）</h5>
+        <p>不是越细越好、越大越好，要看场景。重新构建或加强语义层，对未来使用 Agent 至关重要。</p>
+      </div>
+      <div class="arch-layer layer-2">
+        <h5>Layer 2 &mdash; Skill-based Workflow + Harness</h5>
+        <p>用 Skill 沉淀"封存在天才脑子里"的知识，用统一方式管理与治理。</p>
+      </div>
+      <div class="arch-layer layer-3">
+        <h5>Layer 3 &mdash; Evaluation &amp; Governance</h5>
+        <p>不是 Go/No-Go 闸门，而是每一环节都要 Evaluation。有 Evaluation Owner 对应到决策流程的负责人。持续收集反馈，迭代提升。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>Open Semantic Interchange（OSI）</h3>
+    <p>Snowflake 2025 年 10 月发起的语义互通协议，20+ 厂商加入（Semantic 厂商基本全在，主流数据库厂商也在）。</p>
+    <div class="highlight rose">
+      <strong>缺席</strong>：Hyperscalers（Microsoft、AWS、Google） &mdash; 不愿开放原数据，希望端到端绑定客户。客户面临选择：<strong>Best of Breed</strong> vs <strong>All in 大厂</strong>。
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ═══════ DISCUSSION ═══════ -->
+<section id="discussion">
+<div class="container">
+  <div class="section-label">Round Table</div>
+  <div class="section-title">讨论碰撞：13 个核心议题</div>
+
+  <!-- Topic 1 -->
+  <div class="discussion-topic">
+    <div class="discussion-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="topic-num">1</div>
+      <div style="flex:1">
+        <div class="topic-title">大模型幻觉是好事还是坏事</div>
+        <div class="topic-participants">
+          <span class="participant-tag">Adidas</span>
+          <span class="participant-tag">Sai</span>
+          <span class="participant-tag">蚂蚁数科</span>
+        </div>
+      </div>
+    </div>
+    <div class="discussion-body">
+      <div class="speaker-block">
+        <div class="speaker-name client-s">Adidas</div>
+        <p>决策智能接受非确定性，跟大模型幻觉很像。"乱打钱就可以" &mdash; 但需要约束。这是好事还是坏事？</p>
+      </div>
+      <div class="speaker-block">
+        <div class="speaker-name gartner-s">Sai (Gartner)</div>
+        <p>是好事。带来更多可能性，但要给约束。决策智能本身分层级 &mdash; 重要场景做 Decision Support 不全自动；流程跑得清楚的场景可以放更多自主权。</p>
+      </div>
+      <div class="speaker-block">
+        <div class="speaker-name">蚂蚁数科 &middot; 葛总</div>
+        <p>幻觉有两面性 &mdash; 发散性强、能带来灵感，但会胡编乱造。蚂蚁打过 BIRD、SPIDER 等榜单到世界第一，但<strong>真实落地上限是 80 分</strong>，到不了 100。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic 2 -->
+  <div class="discussion-topic">
+    <div class="discussion-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="topic-num">2</div>
+      <div style="flex:1">
+        <div class="topic-title">决策智能依赖单一模型的"隧道效应"风险</div>
+        <div class="topic-participants">
+          <span class="participant-tag">康师傅</span>
+          <span class="participant-tag">Sai</span>
+        </div>
+      </div>
+    </div>
+    <div class="discussion-body">
+      <div class="speaker-block">
+        <div class="speaker-name client-s">康师傅 &middot; OC</div>
+        <blockquote>假设决策建模都做对了，幻觉也搞定了，会不会出现新的"隧道效应"？跑一两年后过度依赖这套机制，决策越来越像以前的决策。</blockquote>
+        <ul>
+          <li>自动驾驶约束清晰、目标明确，能训出"像真人"</li>
+          <li>但企业经营 CEO/总监靠<strong>直觉、风格、过往经验</strong>做判断</li>
+          <li>没有哪个创始人是"靠背数据背出来的"</li>
+          <li>消费者 5-7 年代际刷新，市场每年变化</li>
+        </ul>
+      </div>
+      <div class="speaker-block">
+        <div class="speaker-name gartner-s">Sai (Gartner)</div>
+        <p>决策智能平台有 <strong>Audit and Learning</strong> 能力，要在反馈中持续学习。但承认：DI 不会一开始就用在所有宏观场景，必然是从某个具体节点发散。</p>
+      </div>
+      <div class="speaker-block">
+        <div class="speaker-name client-s">康师傅追问</div>
+        <p>人都做不到的事，凭什么相信抽象出来的 AI 能做到？人能做到的事，AI 能不能做到一些但不行的时候我可以拿 KPI 处理，AI 出错怎么办？这是悖论。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic 3 -->
+  <div class="discussion-topic">
+    <div class="discussion-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="topic-num">3</div>
+      <div style="flex:1">
+        <div class="topic-title">财务损益表场景的真实经验：老会计思维链</div>
+        <div class="topic-participants">
+          <span class="participant-tag">康师傅</span>
+        </div>
+      </div>
+    </div>
+    <div class="discussion-body">
+      <div class="speaker-block">
+        <div class="speaker-name client-s">康师傅 &middot; OC</div>
+        <p>老会计做损益表有 6-7 层思维链：先看哪块赚/亏 &rarr; 周期性与波动性 &rarr; 持续收益 &rarr; 哪些品在产生正向持续收益 &rarr; 外部波动如何影响。</p>
+        <p>他们用 Agent Flow + 多 Sub-agent 把思维链串起来，<strong>但本质上还原的是这个老会计本身</strong> &mdash; 如果老会计的思路有缺陷，AI 是<strong>扩大缺陷</strong>而非收敛缺陷。</p>
+        <div class="highlight rose">这是"独裁式智慧"的局限：他自己无法证明自己一定是对的。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic 4 -->
+  <div class="discussion-topic">
+    <div class="discussion-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="topic-num">4</div>
+      <div style="flex:1">
+        <div class="topic-title">Build vs Buy：是上大平台还是自己拼小工具</div>
+        <div class="topic-participants">
+          <span class="participant-tag">Adidas</span>
+          <span class="participant-tag">OceanBase</span>
+          <span class="participant-tag">Sai</span>
+        </div>
+      </div>
+    </div>
+    <div class="discussion-body">
+      <div class="speaker-block">
+        <div class="speaker-name client-s">Adidas</div>
+        <blockquote>中国市场环境强调灵活性和小步快跑。大 Package 项目实施周期最少一个月起，花钱多、嘴瓢、什么时候出来都不知道。需要垂直领域的小工具能很快上线给老板看。</blockquote>
+      </div>
+      <div class="speaker-block">
+        <div class="speaker-name">OceanBase &middot; 韩总</div>
+        <p>从需求方角度看，买大 Package 是更重的决策。如果有些垂直场景轻量化方案能解决，就可以更敏捷。</p>
+      </div>
+      <div class="speaker-block">
+        <div class="speaker-name gartner-s">Sai (Gartner)</div>
+        <p>总体趋势确实有 Build over Buy 的风险，护城河确实在降低。但<strong>深度业务整合的护城河仍在</strong>：Agent 订票方便，但企业要合规、要报销链路、要后续责任，单 Agent 通常负不了责。</p>
+        <div class="highlight green">案例：Mendix Intelligence 做 Supply Chain Manufacturing 的 Operational Semantic Layer，深耕 APS 排产，去年增长 60%+，在 Adidas 等客户和 Palantir 共存。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic 5 -->
+  <div class="discussion-topic">
+    <div class="discussion-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="topic-num">5</div>
+      <div style="flex:1">
+        <div class="topic-title">Manus 等 Agent 工具的国内热度变化</div>
+        <div class="topic-participants">
+          <span class="participant-tag">康师傅</span>
+        </div>
+      </div>
+    </div>
+    <div class="discussion-body">
+      <div class="speaker-block">
+        <div class="speaker-name client-s">康师傅 &middot; OC</div>
+        <ul>
+          <li>过年前后 Manus 爆火，半夜被加班、各种内部群推</li>
+          <li>但<strong>最近一周热度肉眼可见下降</strong></li>
+          <li>现在团队开始用 Hermes 逐步替代 Claude 一些用途</li>
+          <li>时间窗口压力大：年前定的目标，剩半年完成，要边跑边调整</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic 6 -->
+  <div class="discussion-topic">
+    <div class="discussion-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="topic-num">6</div>
+      <div style="flex:1">
+        <div class="topic-title">甲乙方责任边界：决策平台出错谁负责</div>
+        <div class="topic-participants">
+          <span class="participant-tag">帆软</span>
+          <span class="participant-tag">Sai</span>
+          <span class="participant-tag">弘玑</span>
+        </div>
+      </div>
+    </div>
+    <div class="discussion-body">
+      <div class="speaker-block">
+        <div class="speaker-name">帆软 &middot; 金华</div>
+        <p>决策平台的输出，厂商对结果负责吗？</p>
+      </div>
+      <div class="speaker-block">
+        <div class="speaker-name gartner-s">Sai (Gartner)</div>
+        <p>平台是工具/Product。按规范出来的结果，厂商即视为已尽责。工具 Bug 厂商负责；建模没建好，不算厂商的锅。Palantir 不一样 &mdash; FDE 模式下端到端接入，承担更多责任。</p>
+      </div>
+      <div class="speaker-block">
+        <div class="speaker-name">弘玑 &middot; 蔡总</div>
+        <blockquote>有两个底层问题：1) <strong>企业文化必须改变</strong>：CEO 都有 AI 焦虑症，要求 CIO/CTO 干 AI，但没解决"出问题谁背锅"。2) <strong>使用方式要变成探索式</strong>：客户还在用传统 BI 思维"点一下就出结果"，这不可能。AI 是探索式协作。</blockquote>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic 7 -->
+  <div class="discussion-topic">
+    <div class="discussion-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="topic-num">7</div>
+      <div style="flex:1">
+        <div class="topic-title">财务场景的准确率要求</div>
+        <div class="topic-participants">
+          <span class="participant-tag">弘玑</span>
+          <span class="participant-tag">蚂蚁数科</span>
+          <span class="participant-tag">观远数据</span>
+          <span class="participant-tag">阿里云</span>
+        </div>
+      </div>
+    </div>
+    <div class="discussion-body">
+      <div class="speaker-block">
+        <div class="speaker-name">弘玑 &middot; 蔡总</div>
+        <p>数据分析 90% 不能用，必须 100%，否则怎么跟老板汇报？</p>
+      </div>
+      <div class="speaker-block">
+        <div class="speaker-name">蚂蚁数科 / OceanBase</div>
+        <p>只要用大模型查数，就一定有问题，这是逻辑本质问题。</p>
+      </div>
+      <div class="speaker-block">
+        <div class="speaker-name">观远数据</div>
+        <p>分析角色频谱很广。财务 100% 当然不行。但很多场景如<strong>一线销售门店巡店，90% 已经远超原来</strong>。落地用得很好的 case 在<strong>取业务价值</strong>而不是绝对精度。</p>
+      </div>
+      <div class="speaker-block">
+        <div class="speaker-name" style="color:var(--purple)">阿里云 &middot; 张春雷</div>
+        <p>调研中"AI 不会杀 BI"的那批客户就是要高精度的。在很多场景，已经足够（类似大数据兴起时 &mdash; 追求趋势而非绝对准确）。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic 8 -->
+  <div class="discussion-topic">
+    <div class="discussion-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="topic-num">8</div>
+      <div style="flex:1">
+        <div class="topic-title">业务本体 / 世界模型构建：三种路线之争</div>
+        <div class="topic-participants">
+          <span class="participant-tag">蚂蚁数科</span>
+          <span class="participant-tag">建信金科</span>
+          <span class="participant-tag">弘玑</span>
+          <span class="participant-tag">Sai</span>
+        </div>
+      </div>
+    </div>
+    <div class="discussion-body">
+      <div class="speaker-block">
+        <div class="speaker-name">蚂蚁数科 &middot; 葛总</div>
+        <blockquote>我们和清华合作，从认识论到本体论，构建<strong>企业业务本体层 = 企业的"世界模型"</strong>。推理由本体层约束，不是大模型自由发挥。形式化推导（图论 + 形式化）而非 Transformer 推测。</blockquote>
+        <p>"订单减少 &rarr; 浏览/收藏/曝光减少"是按业务流推导，不是大模型训练数据推出来。</p>
+      </div>
+      <div class="speaker-block">
+        <div class="speaker-name">建信金科 &middot; 刘永坤</div>
+        <blockquote>AI 应该工作在哪一层？不是参与到计算层（计算层很乱，让 AI 进去就会飘），而是工作在<strong>"加工图"和"加工规则"</strong>这两层。真正计算用图来做（filter、关联计算 100% 准确）。</blockquote>
+      </div>
+      <div class="speaker-block">
+        <div class="speaker-name">弘玑 &middot; 蔡总</div>
+        <p>图谱解决的是本体、关系、Logic 和安全相关，但<strong>图谱本身不解决规则</strong>。规则要在图谱之上建立专门的规则中心。</p>
+      </div>
+      <div class="speaker-block">
+        <div class="speaker-name gartner-s">Sai (Gartner)</div>
+        <p>图谱建得好可以做相关规则约束，但<strong>成本会很贵</strong>。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic 9 -->
+  <div class="discussion-topic">
+    <div class="discussion-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="topic-num">9</div>
+      <div style="flex:1">
+        <div class="topic-title">康师傅的"穿透式分析 + 图引擎缩减查询"构想</div>
+        <div class="topic-participants">
+          <span class="participant-tag">康师傅</span>
+          <span class="participant-tag">蚂蚁数科</span>
+          <span class="participant-tag">Sai</span>
+        </div>
+      </div>
+    </div>
+    <div class="discussion-body">
+      <div class="speaker-block">
+        <div class="speaker-name client-s">康师傅 &middot; OC</div>
+        <p><strong>问题</strong>：销售上单(亿级) + 分销(千万级) + 十几张维度表的全价值链穿透分析。Hadoop+Hive 也只能扛一个月分区，"非常恐怖的笛卡尔积"。</p>
+        <p><strong>思路</strong>：</p>
+        <ul>
+          <li>用<strong>图</strong>记录顶点/线段/有效关联关系（不存数据，只存元数据）</li>
+          <li>大模型只承接"理解人意图"，<strong>不参与计算</strong></li>
+          <li>大模型把意图拆解为图上端点，定位到具体分区和表</li>
+          <li>SQL 翻译为缩减后的扫描范围；MPP 只做"定位数据"</li>
+        </ul>
+        <div class="highlight">关键洞察：大模型擅长理解自然语言，不擅长精确数据查询。让 AI 在理解层工作，让图在精确执行层工作。</div>
+      </div>
+      <div class="speaker-block">
+        <div class="speaker-name">蚂蚁数科呼应</div>
+        <p>思路接近 &mdash; 用本体建模 + 图谱最短路径 + 不同数据量走不同工具（Flink/Python），可达到 100% 取数准确。</p>
+      </div>
+      <div class="speaker-block">
+        <div class="speaker-name gartner-s">Sai (Gartner)</div>
+        <p>这个方向其实就是 <strong>Graph + RAG</strong>，是 Gartner 2026 Top Trend 之一。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic 10 -->
+  <div class="discussion-topic">
+    <div class="discussion-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="topic-num">10</div>
+      <div style="flex:1">
+        <div class="topic-title">AGI / 软件公司命运 / 能源决定一切</div>
+        <div class="topic-participants">
+          <span class="participant-tag">弘玑</span>
+          <span class="participant-tag">建信金科</span>
+        </div>
+      </div>
+    </div>
+    <div class="discussion-body">
+      <div class="speaker-block">
+        <div class="speaker-name">弘玑 &middot; 蔡总</div>
+        <p>曾一度恐惧 &mdash; Cloud Code 这么强还需要软件吗？</p>
+      </div>
+      <div class="speaker-block">
+        <div class="speaker-name">建信金科</div>
+        <blockquote>如果 Cloud Code 强到所有问题都能解决 &mdash; 不需要软件公司，但同时也不需要 Cloud Code。比拼集中在能源上。谁掌握能源谁掌握一切。</blockquote>
+        <p>但目前 Transformer 架构有天花板：当前编码水平 &asymp; 5 年经验的 Senior Engineer，到不了更高层级。软件公司不会消灭，<strong>只是换形态</strong> &mdash; 客户个性化定制成本极大降低。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic 11 -->
+  <div class="discussion-topic">
+    <div class="discussion-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="topic-num">11</div>
+      <div style="flex:1">
+        <div class="topic-title">Cloud Code 写代码的真实体验</div>
+        <div class="topic-participants">
+          <span class="participant-tag">弘玑</span>
+          <span class="participant-tag">Sai</span>
+        </div>
+      </div>
+    </div>
+    <div class="discussion-body">
+      <div class="speaker-block">
+        <div class="speaker-name">弘玑 &middot; 蔡总</div>
+        <ul>
+          <li>第一阶段：全盘禁止程序员手写，所有研发用 Claude Code</li>
+          <li>现实：一开始还行，慢慢"睁眼说瞎话"，写一堆，全部改坏</li>
+          <li>体感：<strong>前期很快但后面"差代码改差代码"耗时更长</strong></li>
+          <li>结论：<strong>AI 不能替代架构师，但能替代 Junior</strong></li>
+        </ul>
+        <div class="highlight amber">AI 是<strong>生产力倍增器</strong>，不是替代人的工具。原来一人处理 10 张表已半死，现在能处理 100 张。关键是边界 &mdash; 哪些事 AI 干，哪些事人干，怎么协作。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic 12 -->
+  <div class="discussion-topic">
+    <div class="discussion-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="topic-num">12</div>
+      <div style="flex:1">
+        <div class="topic-title">中国软件付费环境</div>
+        <div class="topic-participants">
+          <span class="participant-tag">小度科技</span>
+          <span class="participant-tag">弘玑</span>
+          <span class="participant-tag">建信金科</span>
+        </div>
+      </div>
+    </div>
+    <div class="discussion-body">
+      <div class="speaker-block">
+        <div class="speaker-name">小度科技 &middot; 黄乐</div>
+        <ul>
+          <li>用友从 100 亿降到 50 亿以下，金蝶 30 亿左右，财务软件巨头营收一路下滑</li>
+          <li>国内软件付费意愿极差，用户从破解版过来，难认同产品价值</li>
+          <li>"1000 万项目，100 万产品 + 900 万实施服务" &rarr; 走回金蝶用友老路</li>
+        </ul>
+        <div class="highlight purple"><strong>共识</strong>：出海是出路 &mdash; 香港 &rarr; 新加坡 &rarr; 欧洲 &rarr; 北美。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic 13 -->
+  <div class="discussion-topic" style="border-color:var(--accent);">
+    <div class="discussion-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="topic-num" style="background:rgba(96,165,250,.2);font-size:12px;">13</div>
+      <div style="flex:1">
+        <div class="topic-title" style="color:var(--accent);">阿里云 QuickBI 的"BI 反向变革"思路 <span style="font-size:12px;color:var(--amber);margin-left:8px;">* 讨论环节最系统的观点</span></div>
+        <div class="topic-participants">
+          <span class="participant-tag">阿里云 张春雷</span>
+        </div>
+      </div>
+    </div>
+    <div class="discussion-body">
+      <div class="speaker-block">
+        <div class="speaker-name" style="color:var(--purple)">阿里云 &middot; 张春雷 (QuickBI)</div>
+        <p><strong>观察</strong>：大家都在试图通过"语义"解决准确性，但语义这件事和过去的"知识图谱"很像 &mdash; 花大力气建，跟不上业务变化，维护成本巨高，最终<strong>烂尾</strong>。</p>
+
+        <h4 style="font-size:15px;color:var(--accent);margin:20px 0 12px;">核心思路：报表反向构建语义</h4>
+        <blockquote>报表不会被淘汰，但作用变了：以前报表是给人看的，以后报表是<strong>分析师固化分析思路的载体</strong>。</blockquote>
+        <p>一张报表里包含了：业务口径、联动/钻取/汇总关系、图表之间的关系、分析定位与解读、<strong>权限</strong>。通过 AI 把"报表"翻译成"语义" &mdash; 这是<strong>准的</strong>，且天然个性化。</p>
+
+        <h4 style="font-size:15px;color:var(--accent);margin:20px 0 12px;">三步演进路线</h4>
+        <table class="data-table">
+          <thead><tr><th>阶段</th><th>目标</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--green)">近期</td><td>AI 自动化分析过程 + 基于本体的决策执行</td></tr>
+            <tr><td style="color:var(--amber)">下半年</td><td>通过报表语义 + 用户日常交互记忆，<strong>自动化构建个性化指标系统</strong></td></tr>
+            <tr><td style="color:var(--rose)">年底</td><td><strong>自动化发现数据异常 + 提可执行 Action 建议</strong></td></tr>
+          </tbody>
+        </table>
+
+        <h4 style="font-size:15px;color:var(--accent);margin:20px 0 12px;">反向治理与人机协同终态</h4>
+        <ul>
+          <li>AI 比较不同报表语义之间的冲突 &rarr; 真正的 AI 治理</li>
+          <li>通过报表反推数仓建设，自动建议优化</li>
+          <li>权限穿透痛点：语义层 + 权限 = 必崩溃，To B 的本质矛盾是"极致管控下要极致协作"</li>
+        </ul>
+        <div class="highlight green">
+          <strong>人机协同终态</strong>：老板 8:30 要看报表 &rarr; AI 8:15 读报表做总结 &rarr; 发现异常自动通过钉钉机器人打通各部门预先排查 &rarr; 8:30 老板就听到"有异常 + 一线情况 + 建议方案 1/2"。不是等老板发现问题再层层传递。
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ═══════ TAKEAWAY ═══════ -->
+<section id="takeaway">
+<div class="container">
+  <div class="section-label">Key Takeaways</div>
+  <div class="section-title">核心提炼</div>
+
+  <div class="takeaway-grid">
+    <div class="takeaway-card">
+      <h4><span class="dot" style="background:var(--rose)"></span>核心论断</h4>
+      <ul>
+        <li><strong>AI 正在"吃掉"软件</strong>：SaaS 板块过去半年暴跌 30-40%</li>
+        <li><strong>数据驱动已不够</strong>：痛点从"看不清数据"转向"做不好决策"</li>
+        <li><strong>价值升维方向</strong>：从"提供数据/工具"到"交付决策/结果"</li>
+      </ul>
+    </div>
+    <div class="takeaway-card">
+      <h4><span class="dot" style="background:var(--accent)"></span>决策智能三大特征</h4>
+      <ul>
+        <li><strong>Undeterministic</strong>：接受非确定性，类人决策</li>
+        <li><strong>Sustainable</strong>：跨人员与跨部门拉通决策</li>
+        <li><strong>Operational</strong>：决策必须可执行、可控自治程度</li>
+      </ul>
+    </div>
+    <div class="takeaway-card">
+      <h4><span class="dot" style="background:var(--green)"></span>Data Agent 当前状态</h4>
+      <ul>
+        <li>主流停留在 <strong>L3 自主规划+执行</strong></li>
+        <li>国内集中 Analytics；国外在 Data Management 也有突破</li>
+        <li>JPMorgan 多 Agent 架构，<strong>Qwen 微调效果最佳</strong></li>
+      </ul>
+    </div>
+    <div class="takeaway-card">
+      <h4><span class="dot" style="background:var(--purple)"></span>企业落地三层架构</h4>
+      <ul>
+        <li><strong>Semantic</strong> &rarr; 准确性与可靠性</li>
+        <li><strong>Skill + Harness</strong> &rarr; 沉淀知识、稳定性</li>
+        <li><strong>Evaluation + Governance</strong> &rarr; 每环节闭环、责任到位</li>
+      </ul>
+    </div>
+    <div class="takeaway-card">
+      <h4><span class="dot" style="background:var(--amber)"></span>AI 与人的协作边界</h4>
+      <ul>
+        <li>一问一答即出结果？&rarr; 错。<strong>探索式协作，多轮逼近</strong></li>
+        <li>AI 替代人？&rarr; 错。<strong>AI 是生产力倍增器</strong></li>
+        <li>全盘 AI 写代码？&rarr; 错。<strong>AI 替 Junior，不替架构师</strong></li>
+      </ul>
+    </div>
+    <div class="takeaway-card">
+      <h4><span class="dot" style="background:var(--teal)"></span>语义层三种路线</h4>
+      <ul>
+        <li><strong>蚂蚁数科</strong>：业务本体 + 图论 + 形式化推导（World Model）</li>
+        <li><strong>建信金科</strong>：图谱本体 + 独立规则中心；AI 只在加工图/规则层</li>
+        <li><strong>阿里云 QuickBI</strong>：<strong>报表反推语义</strong>，避免知识图谱烂尾</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:32px;">
+    <div class="content-block">
+      <h3>值得追踪的趋势</h3>
+      <table class="data-table">
+        <thead><tr><th>趋势</th><th>详情</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Open Semantic Interchange</strong></td><td>Snowflake 牵头语义互通协议，Hyperscaler 缺席</td></tr>
+          <tr><td><strong>Graph + RAG</strong></td><td>Gartner 2026 Top Trend，增加准确性与系统性</td></tr>
+          <tr><td><strong>Skill 化</strong></td><td>Functional Skill 易做，Domain Skill 由客户自编为主流</td></tr>
+          <tr><td><strong>报表反推语义</strong></td><td>阿里云 QuickBI 全新方向，避免语义层"烂尾"</td></tr>
+          <tr><td><strong>业务本体层 / 世界模型</strong></td><td>蚂蚁数科 + 清华路线</td></tr>
+          <tr><td><strong>Agent 工具迭代</strong></td><td>Manus 热度下降，Hermes 等替代品涌现</td></tr>
+          <tr><td><strong>决策治理 &gt; 准确率</strong></td><td>企业购买 DI 平台首要诉求是一致性</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ═══════ VENDORS ═══════ -->
+<section id="vendors">
+<div class="container">
+  <div class="section-label">Landscape</div>
+  <div class="section-title">关键厂商 / 产品图谱</div>
+  <div class="content-block">
+    <table class="vendor-table">
+      <thead><tr><th>名称</th><th>类型</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Palantir Foundry / AIP</strong></td><td>决策智能平台</td><td>决策建模做得最深，FDE 模式重服务</td></tr>
+        <tr><td><strong>FICO</strong></td><td>决策科学</td><td>老牌厂商，现仍是决策科学头部</td></tr>
+        <tr><td><strong>SAS / IBM</strong></td><td>决策科学</td><td>传统数据科学厂商</td></tr>
+        <tr><td><strong>Snowflake / Databricks</strong></td><td>数据 + AI BI</td><td>都在做 Data Agent，向 BI 蚕食</td></tr>
+        <tr><td><strong>Microsoft Fabric</strong></td><td>Data Agent</td><td>微软自有 Data Agent</td></tr>
+        <tr><td><strong>dbt / Cube / GoodData</strong></td><td>Semantic</td><td>推动 Open Semantic Interchange</td></tr>
+        <tr><td><strong>Mendix Intelligence</strong></td><td>Supply Chain DI</td><td>增长 60%+，Adidas 用它替代 Palantir 部分场景</td></tr>
+        <tr><td><strong>Salesforce Hadoop 360</strong></td><td>Headless CRM</td><td>抛弃 UI 让 Agent 接入</td></tr>
+        <tr><td><strong>OpenAI / Anthropic Claude</strong></td><td>大模型 + Agent</td><td>反向融合 BI（招 BI Engineer，推 Excel 集成）</td></tr>
+        <tr><td><strong>Qwen 千问</strong></td><td>开源模型</td><td>JPMorgan 微调后效果最佳</td></tr>
+        <tr><td><strong>第四范式</strong></td><td>决策智能</td><td>进入 Gartner 初选未达全球门槛</td></tr>
+        <tr><td><strong>蚂蚁数科</strong></td><td>国内代表</td><td>业务本体路线 + World Model</td></tr>
+        <tr><td><strong>阿里云 QuickBI</strong></td><td>国内代表</td><td>报表反推语义路线</td></tr>
+        <tr><td><strong>Manus / Hermes</strong></td><td>Agent 工具</td><td>热度迭代极快</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<div class="footer">
+  <p>Gartner Round Table &middot; 决策智能与数据代理 &middot; 2026-04-23 &middot; 内部会议纪要</p>
+</div>
+
+<script>
+// Auto-open all discussions by default
+document.querySelectorAll('.discussion-topic').forEach(el => el.classList.add('open'));
+
+// Toggle logic
+document.querySelectorAll('.discussion-header').forEach(header => {
+  // Already handled by onclick in HTML
+});
+
+// Style for open/closed
+const style = document.createElement('style');
+style.textContent = `
+  .discussion-topic .discussion-body { display: none; }
+  .discussion-topic.open .discussion-body { display: block; }
+`;
+document.head.appendChild(style);
+
+// Sticky nav active state
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 80) current = s.id;
+  });
+  navLinks.forEach(l => {
+    l.classList.remove('active');
+    if (l.getAttribute('href') === '#' + current) l.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
